@@ -29,7 +29,7 @@ export default function App() {
         const fn = saveHandlersRef.current.get(d);
         if (fn) await fn();
       }
-      alert("Saved all days successfully");
+      alert("All data have been saved successfully.");
     } catch (e) {
       console.error(e);
       alert("Failed to save some days. Check console.");
