@@ -16,15 +16,12 @@ export default function App() {
 
   const days = useMemo(() => getDatesInRangeISO(startISO, endISO), [startISO, endISO]);
 
-  // Save All: children register their save function here
-
   const registerSave = (dateISO, fn) => {
     saveHandlersRef.current.set(dateISO, fn);
   };
 
   const saveAll = async () => {
     try {
-      // Save in order by date
       for (const d of days) {
         const fn = saveHandlersRef.current.get(d);
         if (fn) await fn();
@@ -37,8 +34,6 @@ export default function App() {
   };
 
   const reset = () => {
-    // simplest reset: re-trigger re-mount by changing range slightly and back
-    // (or you can add explicit reset per timeline)
     alert("Reset can be implemented per-day if needed. Current version reloads from DB on refresh.");
   };
 
